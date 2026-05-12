@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::io::{self, Write};
 
-// ─── Data ────────────────────────────────────────────────────────────────────
+//  Data 
 
 #[derive(Debug, Clone)]
 struct Bill {
@@ -44,7 +44,7 @@ impl Bills {
     }
 }
 
-// ─── Input helpers ────────────────────────────────────────────────────────────
+//  Input helpers 
 
 fn get_input(prompt: &str) -> Option<String> {
     print!("{}", prompt);
@@ -66,10 +66,10 @@ fn get_amount(prompt: &str) -> Option<f64> {
     input.parse::<f64>().ok().filter(|&n| n >= 0.0)
 }
 
-// ─── Menu actions ─────────────────────────────────────────────────────────────
+// Menu actions 
 
 fn add_bill(bills: &mut Bills) {
-    println!("\n── Add Bill ─────────────────");
+    println!("\n Add Bill ");
     let name = match get_input("  Bill name: ") {
         Some(n) => n,
         None => {
@@ -90,7 +90,7 @@ fn add_bill(bills: &mut Bills) {
 }
 
 fn view_bills(bills: &Bills) {
-    println!("\n── All Bills ────────────────");
+    println!("\n All Bills ");
     let all = bills.get_all();
     if all.is_empty() {
         println!("  (no bills on record)");
@@ -107,7 +107,7 @@ fn view_bills(bills: &Bills) {
 }
 
 fn remove_bill(bills: &mut Bills) {
-    println!("\n── Remove Bill ──────────────");
+    println!("\n Remove Bill ");
     view_bills(bills);
     let name = match get_input("\n  Bill name to remove (or leave blank to cancel): ") {
         Some(n) => n,
@@ -124,7 +124,7 @@ fn remove_bill(bills: &mut Bills) {
 }
 
 fn edit_bill(bills: &mut Bills) {
-    println!("\n── Edit Bill ────────────────");
+    println!("\n Edit Bill ");
     view_bills(bills);
 
     let name = match get_input("\n  Bill name to edit (or leave blank to cancel): ") {
@@ -153,19 +153,19 @@ fn edit_bill(bills: &mut Bills) {
     }
 }
 
-// ─── Main menu ────────────────────────────────────────────────────────────────
+// Main menu 
 
 fn print_menu() {
     println!();
-    println!("╔══════════════════════════════╗");
-    println!("║      BILL MANAGER  v1.0      ║");
-    println!("╠══════════════════════════════╣");
-    println!("║  1. Add bill                 ║");
-    println!("║  2. View bills               ║");
-    println!("║  3. Remove bill              ║");
-    println!("║  4. Edit bill                ║");
-    println!("║  q. Quit                     ║");
-    println!("╚══════════════════════════════╝");
+    println!("");
+    println!("BILL MANAGER");
+    println!("");
+    println!("  1. Add bill");
+    println!("  2. View bills");
+    println!("  3. Remove bill");
+    println!("  4. Edit bill");
+    println!("  q. Quit ");
+    println!();
     print!("  Choice: ");
     io::stdout().flush().unwrap();
 }
@@ -186,7 +186,7 @@ fn main() {
             "3" => remove_bill(&mut bills),
             "4" => edit_bill(&mut bills),
             "q" | "Q" | "quit" | "exit" => {
-                println!("\n  Goodbye! 👋\n");
+                println!("\n  Goodbye!\n");
                 break;
             }
             _ => println!("\n  ✗ Unknown option '{}'.", choice),
