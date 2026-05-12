@@ -1,0 +1,8 @@
+[package]
+name = "bill_manager"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "bill_manager"
+path = "src/main.rs"
